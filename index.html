@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula — клиент VPN</title>
+<meta name="claude:search" content="Страница загрузки Nebula, личного VPN-клиента для Windows на ядре Xray. Чёрный фон с падающими белыми частицами, стеклянные панели в стиле Liquid Glass, скриншот приложения, список возможностей, пошаговая установка и ответы на вопросы. Похоже на лендинг приложения для скачивания.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--mut:rgba(255,255,255,.58);--faint:rgba(255,255,255,.34);--ease:cubic-bezier(.2,.9,.25,1.15)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#000;color:#fff;font:600 16px/1.55 Inter,-apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+a{color:inherit;text-decoration:none}
+#pt{position:fixed;inset:0;z-index:0;pointer-events:none}
+.w{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px}
+.g{position:relative;isolation:isolate;border-radius:var(--r,26px);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 40%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.07));backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 1.2px 1.2px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(255,255,255,.12),inset 0 0 24px rgba(255,255,255,.05),0 24px 70px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:#fff;color:#000;font-weight:800;font-size:17px;box-shadow:0 0 50px rgba(255,255,255,.25);transition:transform .4s var(--ease),box-shadow .4s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 80px rgba(255,255,255,.4)}
+.btn svg{width:20px;height:20px;stroke:#000;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.btn.off{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;cursor:default}.btn.off svg{stroke:#fff}
+h2{font-size:clamp(32px,4.6vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.035em}
+.lead{color:var(--mut);font-size:17px;max-width:620px;margin-top:14px}
+section.w{padding-top:110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="pt"></canvas>
+
+<style>
+nav{position:sticky;top:14px;z-index:20;margin-top:14px}
+.nav{--r:999px;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:10px 14px;border-radius:999px;color:var(--mut);font-size:14.5px;transition:color .3s,background .3s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav .btn{height:42px;padding:0 18px;font-size:14.5px;margin-left:8px}
+@media(max-width:820px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<nav class="w"><div class="nav g">
+  <a href="#top" class="logo"><i></i>Nebula</a>
+  <div class="links"><a href="#ui">Интерфейс</a><a href="#features">Возможности</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></div>
+  <a class="btn dl" href="#install"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Скачать</a>
+</div></nav>
+
+<style>
+.hero{padding:90px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pill{--r:999px;display:inline-flex;gap:8px;align-items:center;padding:8px 16px;font-size:13.5px;color:var(--mut)}
+.pill b{color:#fff}
+.hero h1{font-size:clamp(56px,10vw,116px);line-height:.95;font-weight:800;letter-spacing:-.055em;margin-top:26px;text-shadow:0 0 60px rgba(255,255,255,.25)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:620px;margin-top:20px}
+.hero p b{color:#fff}
+.cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:36px}
+.meta{font-size:13.5px;color:var(--faint)}
+.shot{margin-top:70px;width:100%;--r:30px;padding:10px}
+.shot img{display:block;width:100%;height:auto;border-radius:22px}
+.glow{position:absolute;inset:10% 15% -10%;z-index:-3;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);filter:blur(40px)}
+</style>
+<header class="w hero" id="top">
+  <span class="pill g">Версия <b>1.0.0</b> · для Windows 10 и 11</span>
+  <h1>Nebula</h1>
+  <p>Личный VPN-клиент на ядре <b>Xray</b>. Вставь подписку, нажми одну кнопку — и весь интернет идёт через выбранный сервер.</p>
+  <div class="cta">
+    <a class="btn dl" href="#install"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Скачать для Windows</span></a>
+    <span class="meta">Установщик .exe · 114 МБ · ядро уже внутри</span>
+  </div>
+  <div class="shot g" id="ui"><div class="glow"></div><img src="app.jpg" alt="Окно Nebula: большая стеклянная кнопка подключения в центре и список серверов справа" width="1680" height="1080"></div>
+</header>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.f{padding:26px 24px 28px}
+.f .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);box-shadow:inset 1px 1px 0 rgba(255,255,255,.4)}
+.f svg{width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:20px;font-weight:800;margin-top:18px;letter-spacing:-.02em}
+.f p{color:var(--mut);font-size:15px;margin-top:8px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w" id="features">
+  <h2>Ничего лишнего.<br>Только то, что нужно.</h2>
+  <p class="lead">Чёрный экран, падающие частицы и стекло. Под капотом — то же ядро, что у популярных клиентов.</p>
+  <div class="feats" id="feats"></div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px;counter-reset:s}
+.s{padding:26px 22px 28px}
+.s .n{width:42px;height:42px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 0 30px rgba(255,255,255,.3)}
+.s h3{font-size:19px;font-weight:800;margin-top:18px;letter-spacing:-.02em}
+.s p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.s code{font:600 13px ui-monospace,Consolas,monospace;background:rgba(255,255,255,.1);padding:2px 6px;border-radius:6px;color:#fff;overflow-wrap:anywhere}
+.dlband{--r:32px;margin-top:22px;padding:30px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.dlband h3{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.dlband p{color:var(--mut);font-size:15px;margin-top:4px}
+.dlband .btn{margin-left:auto}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.dlband .btn{margin-left:0}}
+</style>
+<section class="w" id="install">
+  <h2>Установка за минуту</h2>
+  <p class="lead">Четыре шага — и можно подключаться.</p>
+  <div class="steps" id="steps"></div>
+  <div class="dlband g">
+    <div><h3>Nebula 1.0.0</h3><p>Windows 10 / 11, 64-бит · 114 МБ</p></div>
+    <a class="btn dl" href="#install"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Скачать установщик</span></a>
+  </div>
+</section>
+
+<style>
+.faq{display:flex;flex-direction:column;gap:12px;margin-top:40px;max-width:860px}
+.faq details{--r:22px;padding:0 24px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:600;color:var(--mut);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);font-size:15.5px;padding:0 0 22px}
+footer.w{padding-top:110px;padding-bottom:50px;text-align:center;color:var(--faint);font-size:14px}
+footer .logo{justify-content:center;color:#fff;margin-bottom:10px}
+</style>
+<section class="w" id="faq">
+  <h2>Вопросы</h2>
+  <div class="faq" id="faqs"></div>
+</section>
+<footer class="w"><div class="logo"><i></i>Nebula</div>Сделано для своих. VPN-серверы и подписки в комплект не входят.</footer>
+
+<script>
+{
+const DOWNLOAD_URL = 'https://github.com/tidayngeev669-design/Nebula/releases/download/Nebula/Nebula.Setup.1.0.0.exe'; // вставь сюда прямую ссылку на Nebula Setup 1.0.0.exe
+
+const I = {
+  glass:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M8 9a5 5 0 0 1 5-3"/>',
+  tun:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h10M13 8l4 4-4 4"/>',
+  proxy:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  ping:'<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/>',
+  core:'<path d="M12 2l8 4.5v11L12 22l-8-4.5v-11z"/><path d="M12 22V12M20 6.5l-8 5.5-8-5.5"/>'
+};
+const feats = [
+  ['glass','Liquid Glass','Стеклянные панели с преломлением, большая кнопка подключения и плавные анимации в стиле iPhone.'],
+  ['tun','Режим TUN','Виртуальный адаптер ловит весь трафик системы: игры, мессенджеры, любые программы.'],
+  ['proxy','Режим прокси','Лёгкий вариант через системный прокси Windows — для браузера и обычных приложений.'],
+  ['link','Подписки и ключи','Ссылка на подписку или ключи vless://, vmess://, trojan://, ss://. Трафик и срок подписки видно сразу.'],
+  ['ping','Пинг серверов','Одной кнопкой проверяет все серверы и подсвечивает быстрые зелёным.'],
+  ['core','Ядро Xray внутри','VLESS Reality, XTLS Vision, xhttp, gRPC и WebSocket. Ничего докачивать не нужно.']
+];
+document.getElementById('feats').innerHTML = feats.map(([i,t,d]) =>
+  `<div class="f g"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const steps = [
+  ['Скачай','Нажми «Скачать установщик» и сохрани <code>Nebula Setup 1.0.0.exe</code>.'],
+  ['Установи','Если Windows покажет синее окно — «Подробнее» → «Выполнить в любом случае».'],
+  ['Добавь подписку','Нажми <b>+</b> справа вверху и вставь ссылку <code>https://…</code> или ключ <code>vless://…</code>.'],
+  ['Подключись','Выбери сервер, режим TUN или Прокси и жми большую кнопку.']
+];
+document.getElementById('steps').innerHTML = steps.map(([t,d],i) =>
+  `<div class="s g"><div class="n">${i+1}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const faqs = [
+  ['Windows пишет «защитила ваш компьютер». Это вирус?','Нет. Так Windows реагирует на любую программу без платной цифровой подписи. Нажми «Подробнее», затем «Выполнить в любом случае».'],
+  ['Зачем права администратора?','Режим TUN создаёт виртуальный сетевой адаптер, а это Windows разрешает только администратору. Nebula спросит разрешение при запуске.'],
+  ['Где взять подписку?','У своего VPN-провайдера: в личном кабинете или в боте. Нужна обычная ссылка, которая начинается с https://. Nebula — только клиент, серверов в ней нет.'],
+  ['Ссылка вида happ://crypt не добавляется','Это зашифрованный формат другого клиента. Попроси у провайдера обычную https-ссылку подписки — например, «для v2rayN или Hiddify».'],
+  ['Подключилось, но сайты не открываются','Проверь пинг и попробуй другой сервер. Если стоит другой VPN или прокси — закрой его, два туннеля одновременно мешают друг другу.'],
+  ['TUN или Прокси — что выбрать?','TUN — когда нужно, чтобы через VPN шло вообще всё, включая игры и Telegram. Прокси — если нужен только браузер и хочется минимум вмешательства в систему.']
+];
+document.getElementById('faqs').innerHTML = faqs.map(([q,a]) =>
+  `<details class="g"><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+document.querySelectorAll('.dl').forEach(a => {
+  if (DOWNLOAD_URL) { a.href = DOWNLOAD_URL; a.target = '_blank'; a.rel = 'noopener'; }
+  else if (!a.closest('nav')) { a.classList.add('off'); const s = a.querySelector('span'); if (s) s.textContent = 'Ссылка появится скоро'; a.addEventListener('click', e => e.preventDefault()); }
+});
+
+const cv = document.getElementById('pt'), cx = cv.getContext('2d');
+let W = 0, H = 0, P = [], last = performance.now();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = init => { const z = Math.random() ** 1.6; return { x: Math.random() * W, y: init ? Math.random() * H : -10, z, r: .35 + z * 1.9, vy: 12 + z * 46, sw: Math.random() * 6.28, ss: .3 + Math.random() * .7, amp: 4 + z * 14, a: .12 + z * .78 }; };
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(d, 0, 0, d, 0, 0);
+  const n = Math.round(W * H / 7000); while (P.length < n) P.push(mk(true)); P.length = n;
+}
+function draw(t) {
+  const dt = Math.min((t - last) / 1000, .05); last = t;
+  cx.clearRect(0, 0, W, H); cx.fillStyle = '#fff';
+  for (const p of P) {
+    if (!still) { p.y += p.vy * dt; p.sw += p.ss * dt; if (p.y > H + 10) Object.assign(p, mk(false)); }
+    const x = p.x + Math.sin(p.sw) * p.amp;
+    if (p.z > .6) { cx.globalAlpha = p.a * .12; cx.beginPath(); cx.arc(x, p.y, p.r * 3.2, 0, 6.283); cx.fill(); }
+    cx.globalAlpha = p.a; cx.beginPath(); cx.arc(x, p.y, p.r, 0, 6.283); cx.fill();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener('resize', () => { size(); if (still) draw(last); });
+size(); requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
